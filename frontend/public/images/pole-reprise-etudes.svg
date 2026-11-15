@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <!-- Illustration provisoire (3:2) : pôle reprise d'études et formation -->
+  <rect width="900" height="600" fill="#F7F8FB"/>
+  <circle cx="720" cy="140" r="170" fill="#F29E4C" opacity="0.25"/>
+  <rect x="200" y="400" width="340" height="60" rx="10" fill="#1B2A4A"/>
+  <rect x="225" y="340" width="300" height="60" rx="10" fill="#F29E4C"/>
+  <rect x="215" y="280" width="320" height="60" rx="10" fill="#2B3F6B"/>
+  <rect x="240" y="220" width="280" height="60" rx="10" fill="#FDE7D1" stroke="#1B2A4A" stroke-width="6"/>
+  <path d="M600 470 C 640 360, 700 320, 760 300" fill="none" stroke="#1B2A4A" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 30"/>
+  <path d="M735 270 L780 295 L745 335" fill="none" stroke="#1B2A4A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

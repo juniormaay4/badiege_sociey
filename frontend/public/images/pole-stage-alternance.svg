@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <!-- Illustration provisoire (3:2) : pôle stage, alternance, apprentissage -->
+  <rect width="900" height="600" fill="#FDE7D1"/>
+  <circle cx="760" cy="110" r="160" fill="#F29E4C" opacity="0.35"/>
+  <rect x="210" y="140" width="300" height="360" rx="22" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="8"/>
+  <g stroke="#1B2A4A" stroke-width="10" stroke-linecap="round" opacity="0.8">
+    <line x1="260" y1="220" x2="460" y2="220"/><line x1="260" y1="280" x2="430" y2="280"/>
+    <line x1="260" y1="340" x2="450" y2="340"/><line x1="260" y1="400" x2="400" y2="400"/>
+  </g>
+  <rect x="540" y="230" width="190" height="200" rx="18" fill="#1B2A4A"/>
+  <rect x="540" y="230" width="190" height="52" rx="18" fill="#F29E4C"/>
+  <g fill="#FFFFFF"><circle cx="585" cy="320" r="10"/><circle cx="635" cy="320" r="10"/><circle cx="685" cy="320" r="10"/>
+  <circle cx="585" cy="370" r="10"/><circle cx="635" cy="370" r="10"/><circle cx="685" cy="370" r="10" fill="#F29E4C"/></g>
+</svg>

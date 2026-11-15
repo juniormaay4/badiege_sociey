@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <!-- Illustration provisoire (3:2) : pôle premier emploi -->
+  <rect width="900" height="600" fill="#E6EBF5"/>
+  <circle cx="140" cy="480" r="190" fill="#1B2A4A" opacity="0.08"/>
+  <rect x="250" y="250" width="320" height="230" rx="26" fill="#1B2A4A"/>
+  <rect x="345" y="200" width="130" height="70" rx="18" fill="none" stroke="#1B2A4A" stroke-width="16"/>
+  <rect x="250" y="330" width="320" height="16" fill="#F29E4C"/>
+  <rect x="390" y="315" width="40" height="46" rx="8" fill="#F29E4C"/>
+  <path d="M600 430 L700 300 L740 340 L800 200" fill="none" stroke="#F29E4C" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M760 190 L810 190 L810 240" fill="none" stroke="#F29E4C" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

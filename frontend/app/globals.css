@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/*
+ * Thème Tailwind : palette PROVISOIRE centralisée ici.
+ * Changer une couleur ici la change partout (classes bg-nuit, text-accent, etc.).
+ */
+@theme {
+  --color-nuit: #1b2a4a; /* bleu nuit : titres, fonds sombres */
+  --color-nuit-clair: #2b3f6b;
+  --color-accent: #f29e4c; /* accent chaud : boutons principaux (texte bleu nuit dessus) */
+  --color-accent-clair: #fde7d1;
+  --color-accent-fonce: #9a5216; /* accent lisible en texte sur fond clair (contraste AA) */
+  --color-fond: #f7f8fb;
+  --color-texte: #1f2937;
+  --color-texte-doux: #4b5563;
+  --color-bordure: #e3e6ee;
+
+  --radius-carte: 1.25rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-texte), ui-sans-serif, system-ui, sans-serif;
+  --font-titre: var(--font-titres), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-fond text-texte font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titre text-nuit tracking-tight;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent-fonce);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .conteneur {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  /* Boutons : la base est répétée car Tailwind v4 n'autorise @apply que sur des utilitaires. */
+  .btn-principal,
+  .btn-secondaire,
+  .btn-clair {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-center text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-principal {
+    @apply bg-accent text-nuit hover:bg-[#e88d35];
+  }
+  .btn-secondaire {
+    @apply border-2 border-nuit text-nuit hover:bg-nuit hover:text-white;
+  }
+  .btn-clair {
+    @apply border-2 border-white text-white hover:bg-white hover:text-nuit;
+  }
+  .carte {
+    @apply rounded-carte border border-bordure bg-white p-6 shadow-sm;
+  }
+  .surtitre {
+    @apply text-sm font-semibold uppercase tracking-widest text-accent-fonce;
+  }
+  .champ {
+    @apply mt-1 block w-full rounded-xl border border-[#9aa3b5] bg-white px-4 py-2.5 text-texte focus:border-nuit;
+  }
+  .a-completer {
+    @apply rounded bg-yellow-200 px-1 font-semibold text-yellow-900;
+  }
+  /* Texte riche (fondatrice, pages légales) */
+  .texte-riche {
+    @apply max-w-none text-lg leading-relaxed text-texte;
+  }
+  .texte-riche p,
+  .texte-riche ul,
+  .texte-riche ol {
+    @apply mb-5;
+  }
+  .texte-riche ul {
+    @apply list-disc pl-6;
+  }
+  .texte-riche ol {
+    @apply list-decimal pl-6;
+  }
+  .texte-riche h2 {
+    @apply mt-10 mb-4 text-2xl font-bold;
+  }
+  .texte-riche h3 {
+    @apply mt-6 mb-3 text-xl font-semibold;
+  }
+  .texte-riche a {
+    @apply font-medium text-nuit underline underline-offset-2;
+  }
+  .texte-riche em {
+    @apply text-nuit;
+  }
+}
+
+/* Champ piège anti-spam : hors écran, ignoré par les lecteurs d'écran. */
+.champ-piege {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background: rgb(27 42 74 / 0.6);
+}
