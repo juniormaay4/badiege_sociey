@@ -1,0 +1,8 @@
+line-length = 120
+
+[lint]
+select = ["E", "F", "W", "I", "B"]
+
+[lint.per-file-ignores]
+# Textes longs de la cliente, laissés tels quels
+"contenus/donnees_depart.py" = ["E501"]
