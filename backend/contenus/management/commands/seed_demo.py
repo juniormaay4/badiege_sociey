@@ -16,7 +16,7 @@ class Command(BaseCommand):
         parser.add_argument(
             "--reinitialiser",
             action="store_true",
-            help="Réécrit les offres et la fondatrice avec les valeurs de départ (écrase les modifications de l'admin).",
+            help="Réécrit offres et fondatrice avec les valeurs de départ (écrase les modifications de l'admin).",
         )
 
     @transaction.atomic

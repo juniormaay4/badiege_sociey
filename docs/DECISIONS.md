@@ -46,3 +46,34 @@ Format : décision, raison, alternative écartée. Les décisions imposées par 
 
 ## D12 : `ATOMIC_REQUESTS` désactivé, transactions explicites dans `services.py`
 - **Raison** : on contrôle précisément ce qui est atomique (webhook) et quand partent les e-mails.
+
+## D13 : Champ `Commande.execution_immediate_demandee_le` (ajouté au modèle prévu)
+- **Raison** : la seconde case du formulaire (demande d'exécution avant la fin du délai de rétractation) a une portée juridique (art. L221-25 et L221-28 du Code de la consommation) : on horodate la demande comme pour les CGV. Le checkout exige `execution_immediate_demandee=true` en plus de `cgv_acceptees=true`.
+- **Écartée** : ne pas l'enregistrer (aucune preuve en cas de litige).
+
+## D14 : Champs `Temoignage.consentement_publication_le` et `ordre`
+- **Raison** : prépare la section « Ils ont été accompagnés » de l'Étape 2. Un témoignage réel (`est_exemple=False`) ne peut pas être publié sans date de consentement (validation du modèle, donc bloquante dans l'admin).
+
+## D15 : `checkout.session.async_payment_succeeded` traité comme `completed`
+- **Raison** : si un moyen de paiement différé est activé plus tard dans Stripe, `completed` arrive avec `payment_status=unpaid` ; la commande ne passe `payee` qu'à la réception du paiement effectif. Sans effet avec la carte seule.
+
+## D16 : Pas d'`idempotency_key` sur la création de session
+- **Raison** : la clé `commande-<id>` entrerait en collision après une remise à zéro de la base de dev (Stripe garde les clés 24 h). Chaque clic crée de toute façon une nouvelle commande ; une commande abandonnée expire et passe `annulee` (D4).
+
+## D17 : Tailwind CSS v4, palette dans `@theme` de `app/globals.css`
+- **Raison** : en v4, la configuration du thème se fait en CSS (`@theme`) et non plus dans `tailwind.config.js`. C'est l'unique endroit où changer les couleurs.
+- **Écartée** : Tailwind v3 + `tailwind.config.ts` (version précédente).
+
+## D18 : Next.js 16 / React 19, ESLint en configuration « flat »
+- **Raison** : versions stables actuelles. `next lint` n'existant plus en v16, `npm run lint` appelle `eslint .`.
+- **Note** : le `package-lock.json` n'est pas encore commité (généré au premier `npm install`, à commiter ensuite).
+
+## D19 : Formulaires sans bibliothèque (FormData + validation HTML5 + erreurs DRF)
+- **Raison** : deux formulaires seulement ; la validation stricte est faite côté Django, le navigateur fait la validation de surface (`required`, `type=email`, `minLength`).
+- **Écartée** : react-hook-form + zod (dépendances pour peu de champs).
+
+## D20 : Fenêtre de souscription en `<dialog>` natif
+- **Raison** : `showModal()` rend le reste de la page inerte (focus piégé), gère Échap et le retour du focus, sans bibliothèque.
+
+## D21 : Images illustratives en `unoptimized`
+- **Raison** : les SVG ne passent pas par l'optimiseur Next ; la photo de la fondatrice est servie par Django (`/media/`), injoignable par l'optimiseur depuis le conteneur Next. À revoir au déploiement (CDN ou `remotePatterns`).
