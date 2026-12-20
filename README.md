@@ -73,7 +73,7 @@ Le choix de l'hébergeur reste à faire (**hébergement dans l'UE**). Une piste 
 
 - **Backend + PostgreSQL** : un hébergeur PaaS ou VPS situé dans l'UE (ex. Scaleway, OVHcloud, Clever Cloud). Image `backend/Dockerfile` (gunicorn), `python manage.py migrate` et `collectstatic` au déploiement, base PostgreSQL managée avec sauvegardes.
 - **Front** : image Next.js en mode `standalone` (`next build`), sur le même hébergeur, ou une plateforme Next.js en région UE.
-- **Variables de production** : `DJANGO_DEBUG=false`, nouvelle `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS` et `CSRF_TRUSTED_ORIGINS` limités aux domaines réels, `SITE_URL`, SMTP, clés Stripe **live**, `AFFICHER_TEMOIGNAGES_EXEMPLES=false`.
+- **Variables de production** : `DJANGO_DEBUG=false`, nouvelle `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS` et `CSRF_TRUSTED_ORIGINS` limités aux domaines réels, `SITE_URL`, SMTP, clés Stripe **live**.
 - **Stripe** : déclarer l'endpoint `https://<api>/api/paiements/webhook/` dans le tableau de bord (événements `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`) et reporter son secret.
 - **Fichiers envoyés** (photo de la fondatrice) : volume persistant ou stockage objet UE.
 
